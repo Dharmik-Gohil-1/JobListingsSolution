@@ -1,0 +1,41 @@
+@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    Layout = null; // Use your main layout here if available, e.g., "Master.cshtml"
+    var pageTitle = Model.Value<string>("pageTitle") ?? "Job Listings";
+    var introText = Model.Value<string>("introductoryText") ?? "Browse our open positions.";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@pageTitle</title>
+    <link href="/css/job-listings.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="job-container">
+        <header class="job-header">
+            <h1>@pageTitle</h1>
+            <p>@introText</p>
+        </header>
+
+        @await Component.InvokeAsync("JobSearch")
+
+        <div id="jobListings" class="job-list">
+            <!-- Jobs will be rendered here dynamically -->
+            <div class="job-loading">Loading jobs...</div>
+        </div>
+
+        <div class="job-pagination" id="jobPagination" style="display: none; text-align: center; margin-top: 20px;">
+            <button id="btnPrevPage" class="job-btn" style="margin-right: 10px;">Previous</button>
+            <span id="pageInfo" style="margin-right: 10px; font-weight: 500;">Page 1</span>
+            <button id="btnNextPage" class="job-btn">Next</button>
+        </div>
+    </div>
+
+    <script src="/js/job-listings.js"></script>
+</body>
+</html>

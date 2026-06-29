@@ -1,0 +1,6 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+@{
+    if (Model.ContentKey == Guid.Empty) { return; }
+    var data = Model.Content;
+}
+@await Html.PartialAsync("blocklist/Components/" + data.ContentType.Alias, Model)

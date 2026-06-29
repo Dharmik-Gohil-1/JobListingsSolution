@@ -1,0 +1,28 @@
+<div class="job-controls">
+    <input type="text" id="searchBox" placeholder="Search by job title..." class="job-input" />
+    
+    <select id="locationFilter" class="job-select">
+        <option value="">All Locations</option>
+        <option value="Remote">Remote</option>
+        <option value="New York">New York</option>
+        <option value="London">London</option>
+        <option value="San Francisco">San Francisco</option>
+    </select>
+    
+    <select id="employmentTypeFilter" class="job-select">
+        <option value="">All Types</option>
+        <option value="Full-time">Full-time</option>
+        <option value="Part-time">Part-time</option>
+        <option value="Contract">Contract</option>
+    </select>
+
+    <select id="sortBy" class="job-select">
+        <option value="PublishedDateDesc">Newest First</option>
+        <option value="PublishedDateAsc">Oldest First</option>
+    </select>
+    
+    <input type="date" id="dateFrom" class="job-input" title="Created After" />
+    <input type="date" id="dateTo" class="job-input" title="Created Before" />
+    
+    <button id="btnSearch" class="job-btn">Apply Filters</button>
+</div>
